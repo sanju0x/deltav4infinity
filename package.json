@@ -1,0 +1,28 @@
+{
+  "name": "eris-music-mod-bot",
+  "version": "1.0.0",
+  "description": "A Discord music + moderation bot built with Eris, lavalink-client, better-sqlite3 and Components V2",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "check:dashboard": "node scripts/check-dashboard-sync.cjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.9",
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^16.4.5",
+    "eris": "github:sanju0x/eris",
+    "install": "^0.13.0",
+    "lavalink-client": "^2.5.6",
+    "npm": "^11.20.0",
+    "mongodb": "^6.21.0"
+  },
+  "author": "",
+  "license": "MIT"
+}
