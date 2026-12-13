@@ -1,7 +1,7 @@
 "use strict";
 
 const logger = require("../../../functions/core/logger");
-const { restoreTwentyFourSevenPlayers } = require("./voiceStateUpdate");
+const { restoreTwentyFourSevenPlayers, startTwentyFourSevenWatchdog } = require("../../../functions/music/twentyFourSeven");
 const { buildApplicationCommandPayload } = require("../../../handler/commandHandler");
 
 function compact(value) {
@@ -54,6 +54,7 @@ module.exports = {
         client.restore247Ready = true;
         await client.lavalink.init({ id: client.user.id, username: client.user.username });
         await restoreTwentyFourSevenPlayers(client);
+        startTwentyFourSevenWatchdog(client);
 
         await refreshStatus(client);
         setInterval(() => void refreshStatus(client), 45_000).unref();

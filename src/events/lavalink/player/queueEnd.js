@@ -1,6 +1,6 @@
 "use strict";
 
-const { cancelEmptyQueueDisconnect } = require("../../bot/client/voiceStateUpdate");
+const { cancelEmptyQueueDisconnect } = require("../../../functions/music/twentyFourSeven");
 const { getMusicSettings } = require("../../../database/helpers/musicSettings");
 const { getGuildSettings } = require("../../../database/helpers/guildSettings");
 const { supportsLavalinkRecommendations } = require("../../../functions/music/autoplay");

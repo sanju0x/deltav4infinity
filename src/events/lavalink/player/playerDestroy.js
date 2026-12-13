@@ -2,6 +2,7 @@
 
 const logger = require("../../../functions/core/logger");
 const { stopNowPlayingUpdates } = require("../track/trackStart");
+const { scheduleTwentyFourSevenRejoin } = require("../../../functions/music/twentyFourSeven");
 
 async function removeNowPlayingMessage(client, player) {
     stopNowPlayingUpdates(player);
@@ -20,6 +21,7 @@ async function removeNowPlayingMessage(client, player) {
 module.exports = {
     name: "playerDestroy",
     async execute(client, player) {
+        scheduleTwentyFourSevenRejoin(client, player.guildId);
         await removeNowPlayingMessage(client, player);
     }
 };

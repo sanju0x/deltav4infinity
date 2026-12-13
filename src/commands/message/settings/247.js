@@ -8,7 +8,7 @@ const {
     setTwentyFourSevenChannel,
     setTextChannel
 } = require("../../../database/helpers/musicSettings");
-const { cancelEmptyQueueDisconnect } = require("../../../events/bot/client/voiceStateUpdate");
+const { cancelEmptyQueueDisconnect } = require("../../../functions/music/twentyFourSeven");
 
 function reply(message, title, content, extra) {
     const outcomes = {

@@ -21,6 +21,8 @@ async function runVoiceCommand(client, guildId, member, command, textChannelId) 
         }
         if (command === "move") {
             if (destination.id === player.voiceChannelId) return "I am already in your voice channel.";
+            const { twenty_four_seven, twenty_four_seven_channel_id } = require("../../database/helpers/musicSettings").getMusicSettings(guildId);
+            if (twenty_four_seven && destination.id !== twenty_four_seven_channel_id) return "24/7 mode keeps me in <#" + twenty_four_seven_channel_id + ">. Turn it off with /247 before moving me.";
             const source = guild.channels.get(player.voiceChannelId);
             if (track && !source?.voiceMembers) return "I could not check who is listening in my voice channel.";
             if (track && [...source.voiceMembers.values()].some(listener => !listener.bot && !listener.user?.bot)) {

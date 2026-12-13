@@ -1,7 +1,7 @@
 "use strict";
 
 const logger = require("../../../functions/core/logger");
-const { restoreTwentyFourSevenPlayers } = require("../../bot/client/voiceStateUpdate");
+const { restoreTwentyFourSevenPlayers } = require("../../../functions/music/twentyFourSeven");
 
 module.exports = {
     name: "connect",
